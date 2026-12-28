@@ -1,5 +1,5 @@
 import { defineConfig, resolveSiteDataByRoute, type HeadConfig } from 'vitepress'
-import { hostname, defaultCoverImage, getUrlByPageData } from './shared'
+import { hostname, defaultCoverImage, getUrlByPageData } from './shared/index.ts'
 import { getIcon } from '@iconify/vue';
 
 import { spoiler } from "@mdit/plugin-spoiler";
@@ -45,7 +45,8 @@ export default defineConfig({
         text: '编程',
         activeMatch: '^/programming/',
         items: [
-          { text: '板块简介', link: '/programming/' }
+          { text: '板块简介', link: '/programming/' },
+          { text: 'WEB开发', link: '/programming/web/dialog-do-not-close' }
         ]
       },
 
@@ -160,9 +161,12 @@ export default defineConfig({
   markdown: {
     lineNumbers: true,
     image: {
-      lazyLoading: true
+      lazyLoad: true
     },
-    codeCopyButtonTitle: '复制代码',
+    codeCopyButton: {
+      tooltipText: '复制代码',
+      copiedText: '已复制'
+    },
     container: {
       tipLabel: '提示',
       warningLabel: '警告',
